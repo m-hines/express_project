@@ -1,0 +1,1 @@
+This project creates an express.js server that lets the user perform GET, POST, PUT and DELETE operations on data.

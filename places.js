@@ -1,34 +1,9 @@
 const express = require('express');
 const placesRouter = express.Router();
 
-const placesArray = [
-    {
-        name: 'Aurora Cafe',
-        location: 'Oslo, Norway',
-        type: 'cafe'
-    },
-    {
-        name: 'Jeff\'s house',
-        location: 'Albuquerque, NM',
-        type: 'residence'
-    },
-    {
-        name: 'Vlad\'s Shipping',
-        location: 'Salt Lake City, UT',
-        type: 'front for the Russian mafia'
-    },
-    {
-        name: 'University Laboratory',
-        location: 'State U, USA',
-        type: 'laboratory'
-    },
-    {
-        name: 'World Bank HQ',
-        location: 'London',
-        type: 'financial institution'
-    }
-]
+const { placesArray } = require('./data.js');
 
+// takes a query string and searches by place name or place type:
 placesRouter.get('/search', (req, res, next) => {
     const placesQuery = req.query.q;
     for (i = 0; i < placesArray.length; i ++) {
@@ -55,6 +30,7 @@ placesRouter.post('/', (req, res, next) => {
     }
 })
 
+// updates a place by name:
 placesRouter.put('/names/:name', (req, res, next) => {
     const placeNameUpdate = req.params.name;
     console.log(placeNameUpdate)
@@ -67,6 +43,7 @@ placesRouter.put('/names/:name', (req, res, next) => {
     res.status(404).send('No such name in the database.')
 })
 
+// updates a place by type:
 placesRouter.put('/types/:type', (req, res, next) => {
     const placeTypeUpdate = req.params.type;
     console.log(placeTypeUpdate)

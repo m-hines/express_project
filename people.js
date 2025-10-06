@@ -1,40 +1,9 @@
 const express = require('express');
 const peopleRouter = express.Router();
 
-const peopleArray = [
-    {
-        id: 1,
-        firstName: 'Robert',
-        lastName: 'Simpson',
-        job: 'electrician'
-    },
-    {
-        id: 2,
-        firstName: 'Ingrid',
-        lastName: 'Walsh',
-        job: 'international spy'
-    },
-    {
-        id: 3,
-        firstName: 'Aleister',
-        lastName: 'Crowley',
-        job: 'sorcerer'
-    },
-    {
-        id: 4,
-        firstName: 'George',
-        lastName: 'Washington',
-        job: 'president'
-    },
-    {
-        id: 5,
-        firstName: 'Maria',
-        lastName: 'Frazzali',
-        job: 'chemist'
-    }
-]
+const { peopleArray } = require('./data.js');
 
-
+// takes a query string and searches by id or first name:
 peopleRouter.get('/search', (req, res, next) => {
     const peopleQuery = req.query.q;  // the query string has to be '?q=...'
     for (let i = 0; i < peopleArray.length; i ++) {
@@ -51,6 +20,7 @@ peopleRouter.get('/', (req, res, next) => {
     res.send(peopleArray);
 })
 
+// returns person by id:
 peopleRouter.get('/:id', (req, res, next) => {
     for (let i = 0; i < peopleArray.length; i ++) {
         if (peopleArray[i].id == req.params.id) {
@@ -61,7 +31,11 @@ peopleRouter.get('/:id', (req, res, next) => {
     res.status(404).send('Person not found.');
 })
 
+// posts new person with id, firstName, lastName, and job:
 peopleRouter.post('/', (req, res, next) => {
+    // create new id:
+    const newId = peopleArray.length + 1;
+    req.body.id = newId;
     if (req.body.id && req.body.firstName && req.body.lastName && req.body.job) {
         peopleArray.push(req.body);
         res.send(peopleArray[peopleArray.length - 1]);
@@ -71,6 +45,7 @@ peopleRouter.post('/', (req, res, next) => {
     }
 })
 
+// updates peopleArray by id:
 peopleRouter.put('/:id', (req, res, next) => {
     const personUpdate = req.params.id;
     for (i = 0; i < peopleArray.length; i ++) {
@@ -83,6 +58,7 @@ peopleRouter.put('/:id', (req, res, next) => {
     res.status(404).send('Person with that ID not found.');
 })
 
+// deletes a person from peopleArray by id:
 peopleRouter.delete('/:id', (req, res, next) => {
     const personDelete = req.params.id;
     for (i = 0; i < peopleArray.length; i ++) {
